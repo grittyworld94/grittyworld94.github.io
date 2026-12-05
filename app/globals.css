@@ -43,6 +43,11 @@ body {
 /* ---------- Masthead ---------- */
 
 .masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.5rem;
   margin-bottom: 3.5rem;
 }
 
@@ -58,6 +63,29 @@ body {
 
 .wordmark:hover {
   color: #fff;
+}
+
+.languages {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.languages > * {
+  padding: 0.55rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.languages [aria-current] {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 700;
 }
 
 /* ---------- Typography ---------- */
@@ -167,19 +195,6 @@ a:focus-visible {
   margin-right: 0.6rem;
 }
 
-.badge {
-  display: inline-block;
-  padding: 0.1rem 0.5rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--text-muted);
-  vertical-align: 2px;
-  white-space: nowrap;
-}
-
 .app-desc {
   display: block;
   margin-top: 0.2rem;
@@ -208,10 +223,6 @@ a:focus-visible {
 }
 
 .product-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
   margin-top: 1rem;
   margin-bottom: 2rem;
   font-size: 0.85rem;
@@ -267,7 +278,7 @@ a:focus-visible {
 .updated {
   margin-bottom: 2.5rem;
   font-size: 0.9rem;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 table {

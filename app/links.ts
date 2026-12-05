@@ -1,22 +1,32 @@
+export const SITE_URL = "https://grittyworld94.github.io";
 export const CONTACT_EMAIL = "grittyworld.94@gmail.com";
+export const LOCALES = ["ko", "en"] as const;
 
-type StoreLink = {
-  name: "App Store" | "Google Play";
-  href: string;
-};
+export type Locale = (typeof LOCALES)[number];
 
 export const GLOBEPEDIA = {
-  name: "글로브피디아 (Globepedia)",
-  href: "/apps/globepedia/",
-  summary: "지구본을 돌려 나라를 탐색하고, 국기·수도·위치 퀴즈로 배우는 지리 앱.",
-  releaseLabel: "다운로드 가능",
-  storeLinks: [
-    { name: "App Store", href: "https://apps.apple.com/kr/app/globepedia/id6800700904" },
-    { name: "Google Play", href: "https://play.google.com/store/apps/details?id=com.grittyworld.globepedia" },
-  ] satisfies StoreLink[],
-  privacyPolicyUrl:
-    "https://hungry-ship-7a4.notion.site/34ed5a76164d80eeb957e390dadf9a84",
+  path: "/apps/globepedia/",
+  privacyPath: "/apps/globepedia/privacy/",
+  platforms: "iOS · Android",
+  storeLinks: {
+    en: {
+      apple: "https://apps.apple.com/us/app/globepedia-geography-quiz/id6800700904",
+      google: "https://play.google.com/store/apps/details?id=com.grittyworld.globepedia&hl=en",
+    },
+    ko: {
+      apple: "https://apps.apple.com/kr/app/globepedia/id6800700904",
+      google: "https://play.google.com/store/apps/details?id=com.grittyworld.globepedia&hl=ko",
+    },
+  },
 };
 
-/** Policies and terms belong to each app's introduction page. */
-export const APPS = [GLOBEPEDIA];
+export const APPS = [{ id: "globepedia", ...GLOBEPEDIA }] as const;
+
+export function localizedPath(locale: Locale, path: string) {
+  return locale === "ko" ? path : `/${locale}${path}`;
+}
+
+export function languagePaths(path: string) {
+  const koreanPath = localizedPath("ko", path);
+  return { ko: koreanPath, en: localizedPath("en", path), "x-default": koreanPath };
+}

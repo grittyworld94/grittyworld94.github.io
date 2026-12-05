@@ -7,7 +7,7 @@ Live: https://grittyworld94.github.io/
 ## Stack
 
 - Next.js 16 (App Router, `output: 'export'` — fully static)
-- MDX enabled for future prose pages
+- MDX for app privacy policies
 - Plain CSS (`app/globals.css`), no UI framework
 
 ## Development
@@ -18,28 +18,38 @@ pnpm dev      # http://localhost:3000
 pnpm build    # static output -> out/
 ```
 
-## App introductions and legal links
+## Korean and English pages
 
-The home page lists published apps using `APPS` in `app/links.ts`.
-Each app has its own introduction page under `/apps/<slug>/`, with key features,
-download information, and an **이용 안내와 문의** section containing that app's
-privacy policy and terms links. Global navigation links to the app list.
+Korean is the default. English pages use the `/en/` prefix, and the language
+links in the header open the equivalent page in the other language.
 
-- Globepedia: `/apps/globepedia/` — App Store and Google Play downloads,
-  with its existing privacy policy. No separate terms URL was found in the
-  app's settings or release documentation. Add a terms link here when an
-  approved document is available.
+| Page | Korean | English |
+| --- | --- | --- |
+| Studio and apps | `/` | `/en/` |
+| Globepedia introduction | `/apps/globepedia/` | `/en/apps/globepedia/` |
+| Globepedia privacy policy | `/apps/globepedia/privacy/` | `/en/apps/globepedia/privacy/` |
+| App privacy index | `/privacy/` | `/en/privacy/` |
 
-Existing Notion document URLs are unchanged. `/privacy/` remains available for
-old links and directs visitors to each app's support section. It is not a
-company-wide policy or a shared set of terms for all apps.
+Studio and app copy is maintained in `app/site-copy.ts`. Published apps and
+their routes are registered in `app/links.ts`. Maintain both language variants
+when adding a page, and keep the marketing copy aligned with released features.
 
-To add an app, define its information in `app/links.ts`, include it in `APPS`,
-and create its introduction page. The home page, sitemap, and legacy privacy
-index then pick up the app automatically. The legal links live on the app page.
+## Globepedia privacy policy
 
-App screenshots are managed in the stores only; the website does not duplicate
-them. Both Globepedia public store links were opened and verified on 2026-10-30.
+Keep the current policy at the stable URL above. Before revising it, save the
+previously published text as a dated snapshot under `app/_policies/`, add the
+dated page and register it in `globepedia-revisions.ts`. In that same file, set
+the new effective date. Publish a summary of the changes and links to the
+archived policies from the current policy in both languages.
+
+The August 13, 2026 archive preserves the Korean text published on Notion.
+The app repository mentions an April 26, 2026 policy, but the published text
+of that version has not been verified.
+
+Once the pages are live, point the app and store metadata directly to the
+Globepedia policy. The privacy index only lists links to app policies. Keep the
+existing Notion URL accessible for users on older app versions and add a link
+from it to the new policy.
 
 ## Unpublished apps
 

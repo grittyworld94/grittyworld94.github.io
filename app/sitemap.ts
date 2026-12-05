@@ -1,32 +1,31 @@
 import type { MetadataRoute } from "next";
 
-import { APPS } from "@/app/links";
+import { GLOBEPEDIA_POLICY_ARCHIVE } from "@/app/_policies/globepedia-revisions";
+import { APPS, LOCALES, SITE_URL, languagePaths, localizedPath } from "@/app/links";
 
 export const dynamic = "force-static";
 
-const SITE = "https://grittyworld94.github.io";
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
-  return [
-    {
-      url: `${SITE}/`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    ...APPS.map((app) => ({
-      url: `${SITE}${app.href}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    {
-      url: `${SITE}/privacy/`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
+  const paths = [
+    "/",
+    "/privacy/",
+    ...APPS.flatMap((app) => [app.path, app.privacyPath]),
+    ...GLOBEPEDIA_POLICY_ARCHIVE.map((revision) => revision.path),
   ];
+
+  return paths.flatMap((path) =>
+    LOCALES.map((locale) => {
+      const variants = languagePaths(path);
+      return {
+        url: `${SITE_URL}${localizedPath(locale, path)}`,
+        alternates: {
+          languages: {
+            en: `${SITE_URL}${variants.en}`,
+            ko: `${SITE_URL}${variants.ko}`,
+            "x-default": `${SITE_URL}${variants["x-default"]}`,
+          },
+        },
+      };
+    }),
+  );
 }
