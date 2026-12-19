@@ -85,6 +85,8 @@ export function GlobepediaView({ locale }: { locale: Locale }) {
                 {copy.privacy}
               </Link>
             </li>
+            <li><Link href={localizedPath(locale, GLOBEPEDIA.termsPath)}>{app.termsTitle}</Link></li>
+            <li><Link href={localizedPath(locale, GLOBEPEDIA.accountDeletionPath)}>{app.accountDeletionTitle}</Link></li>
             <li>{copy.email} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
           </ul>
         </section>

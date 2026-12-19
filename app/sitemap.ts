@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/privacy/",
-    ...APPS.flatMap((app) => [app.path, app.privacyPath]),
+    ...APPS.flatMap((app) => [app.path, app.privacyPath, app.termsPath, app.accountDeletionPath]),
     ...GLOBEPEDIA_POLICY_ARCHIVE.map((revision) => revision.path),
   ];
 

@@ -25,7 +25,7 @@ export default function GlobepediaPrivacyView({ locale }: { locale: Locale }) {
         </Link>
         <h1>{copy.globepedia.privacyTitle}</h1>
         <p className="updated">
-          {copy.effectiveDate} · <time dateTime={effectiveDate}>{formatPolicyDate(effectiveDate, locale)}</time>
+          {effectiveDate ? <>{copy.effectiveDate} · <time dateTime={effectiveDate}>{formatPolicyDate(effectiveDate, locale)}</time></> : copy.globepedia.accountPolicyDraft}
         </p>
         <Policy />
         <section aria-labelledby="policy-history">
@@ -37,7 +37,7 @@ export default function GlobepediaPrivacyView({ locale }: { locale: Locale }) {
             {GLOBEPEDIA_POLICY_ARCHIVE.map((revision) => (
               <li key={revision.effectiveDate}>
                 <Link href={localizedPath(locale, revision.path)}>
-                  {formatPolicyDate(revision.effectiveDate, locale)} · {copy.globepedia.previousPolicy}
+                  {formatPolicyDate(revision.effectiveDate, locale)} · {revision.koreanOriginalOnly ? copy.globepedia.previousKoreanPolicy : copy.globepedia.previousPolicy}
                 </Link>
               </li>
             ))}

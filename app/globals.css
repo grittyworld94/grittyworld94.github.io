@@ -281,6 +281,23 @@ a:focus-visible {
   color: var(--text-muted);
 }
 
+.request-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--link);
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.request-link:hover,
+.request-link:focus-visible {
+  background: var(--surface);
+  color: #fff;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;

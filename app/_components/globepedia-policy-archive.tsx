@@ -2,14 +2,16 @@ import Link from "next/link";
 
 import SitePage from "@/app/_components/site-page";
 import OriginalPolicy from "@/app/_policies/globepedia-2026-08-13-ko.mdx";
-import { GLOBEPEDIA_AUGUST_2026_POLICY, formatPolicyDate } from "@/app/_policies/globepedia-revisions";
+import DecemberPolicyKorean from "@/app/_policies/globepedia-2026-12-05-ko.mdx";
+import DecemberPolicyEnglish from "@/app/_policies/globepedia-2026-12-05-en.mdx";
+import { GLOBEPEDIA_AUGUST_2026_POLICY, formatPolicyDate, type GlobepediaPolicyRevision } from "@/app/_policies/globepedia-revisions";
 import type { Locale } from "@/app/links";
 import { GLOBEPEDIA, localizedPath } from "@/app/links";
 import { SITE_COPY } from "@/app/site-copy";
 
-export default function GlobepediaPolicyArchive({ locale }: { locale: Locale }) {
+export default function GlobepediaPolicyArchive({ locale, revision = GLOBEPEDIA_AUGUST_2026_POLICY }: { locale: Locale; revision?: GlobepediaPolicyRevision }) {
   const copy = SITE_COPY[locale];
-  const revision = GLOBEPEDIA_AUGUST_2026_POLICY;
+  const Policy = revision.koreanOriginalOnly ? OriginalPolicy : locale === "ko" ? DecemberPolicyKorean : DecemberPolicyEnglish;
 
   return (
     <SitePage locale={locale} path={revision.path}>
@@ -24,9 +26,9 @@ export default function GlobepediaPolicyArchive({ locale }: { locale: Locale }) 
             {formatPolicyDate(revision.effectiveDate, locale)}
           </time>
         </p>
-        <p>{copy.globepedia.archivedPolicyNote}</p>
-        <div lang="ko">
-          <OriginalPolicy />
+        <p>{revision.koreanOriginalOnly ? copy.globepedia.archivedPolicyNote : copy.globepedia.archivedDecemberPolicyNote}</p>
+        <div lang={revision.koreanOriginalOnly ? "ko" : locale}>
+          <Policy />
         </div>
       </article>
     </SitePage>

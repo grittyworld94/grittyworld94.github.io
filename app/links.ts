@@ -7,6 +7,8 @@ export type Locale = (typeof LOCALES)[number];
 export const GLOBEPEDIA = {
   path: "/apps/globepedia/",
   privacyPath: "/apps/globepedia/privacy/",
+  termsPath: "/apps/globepedia/terms/",
+  accountDeletionPath: "/apps/globepedia/account-deletion/",
   platforms: "iOS · Android",
   storeLinks: {
     en: {
