@@ -20,6 +20,15 @@ export const GLOBEPEDIA = {
   },
 };
 
+// Legal resources are published before the app introduction. Add Balpoom to
+// APPS only when the app is approved for public promotion.
+export const BALPOOM = {
+  path: "/apps/balpoom/",
+  privacyPath: "/apps/balpoom/privacy/",
+  termsPath: "/apps/balpoom/terms/",
+  accountDeletionPath: "/apps/balpoom/account-deletion/",
+};
+
 export const APPS = [{ id: "globepedia", ...GLOBEPEDIA }] as const;
 
 export function localizedPath(locale: Locale, path: string) {
