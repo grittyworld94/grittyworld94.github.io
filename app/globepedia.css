@@ -1,19 +1,9 @@
-/* The app landing pages have their own palette and wider, editorial layout. */
-.wrap:has(.gp-page) {
-  max-width: 80rem;
-  padding-top: 2.5rem;
-}
-
-.wrap:has(.gp-page) .masthead {
-  margin-bottom: 2rem;
-}
-
 .gp-page {
-  --gp-ink: #f3f0e6;
-  --gp-muted: #c2cbc9;
-  --gp-green: #c5dacb;
-  --gp-dark: #142129;
-  --gp-border: #3a484e;
+  --gp-ink: #f1f6f3;
+  --gp-muted: #bdc9d1;
+  --gp-green: #c3ed81;
+  --gp-dark: #142331;
+  --gp-border: #344552;
   color: var(--gp-ink);
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -36,15 +26,15 @@
   grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
   gap: clamp(1.5rem, 4vw, 4.5rem);
   align-items: center;
-  border: 1px solid #34454d;
+  border: 1px solid #344552;
   border-radius: 1.5rem;
   padding: clamp(1.6rem, 4vw, 4.5rem);
   overflow: clip;
-  background: #142129;
+  background: #142331;
 }
 
 .gp-hero {
-  background: radial-gradient(ellipse at 94% 5%, #2c3b45 0%, #142129 56%);
+  background: radial-gradient(ellipse at 82% 42%, #203b53 0%, #142331 52%, #101b27 92%);
   min-height: 35rem;
 }
 
@@ -63,7 +53,7 @@
 
 .gp-brand > span {
   font-size: 1.3rem;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: -.025em;
   margin: 0;
   display: flex;
@@ -91,16 +81,12 @@
   color: var(--gp-ink);
   font-size: clamp(2.25rem, 4.6vw, 4.35rem);
   line-height: 1.12;
-  font-weight: 720;
+  font-family: var(--font-display);
+  font-weight: 700;
   letter-spacing: -.048em;
   text-wrap: balance;
 }
 
-html[lang="en"] .gp-hero .gp-display, html[lang="en"] .gp-topic-hero h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -.046em;
-}
 
 .gp-intro {
   font-size: clamp(1rem, 1.5vw, 1.18rem);
@@ -196,7 +182,7 @@ html[lang="en"] .gp-hero .gp-display, html[lang="en"] .gp-topic-hero h1 {
   border: 4px solid #111817;
   border-radius: 1.75rem;
   box-shadow: 0 20px 48px #0005;
-  background: #142129;
+  background: #142331;
 }
 
 .gp-facts {
@@ -227,20 +213,20 @@ html[lang="en"] .gp-hero .gp-display, html[lang="en"] .gp-topic-hero h1 {
   display: grid;
   grid-template-columns: minmax(0, .75fr) minmax(0, 1fr);
   min-height: 16.5rem;
-  border: 1px solid #3a484e;
+  border: 1px solid #344552;
   border-radius: 1rem;
   overflow: hidden;
-  background: #202b32;
+  background: #182633;
   text-decoration: none;
   color: var(--gp-ink);
   transition: border-color .16s, background-color .16s;
 }
 
-.gp-topic-card:hover, .gp-topic-card:focus-visible { border-color: #94b6a1; background: #29373c; }
+.gp-topic-card:hover, .gp-topic-card:focus-visible { border-color: #8eb39c; background: #20323e; }
 .gp-topic-visual { position: relative; min-height: 15.5rem; overflow: clip; background: #37443f; }
-.gp-topic-world-map .gp-topic-visual { background: #4c5249; }
-.gp-topic-geography-quiz .gp-topic-visual { background: #424c44; }
-.gp-topic-constellations .gp-topic-visual { background: #18283c; }
+.gp-topic-world-map .gp-topic-visual { background: #3b4b48; }
+.gp-topic-geography-quiz .gp-topic-visual { background: #344a4f; }
+.gp-topic-constellations .gp-topic-visual { background: #172840; }
 .gp-topic-history .gp-topic-visual { background: #5b5343; }
 .gp-topic-visual .gp-screen { position: absolute; width: min(76%, 12rem); left: 50%; top: 1.25rem; transform: translateX(-50%); border-radius: 1.2rem; }
 .gp-topic-world-map .gp-topic-visual .gp-screen, .gp-topic-constellations .gp-topic-visual .gp-screen { top: 50%; transform: translate(-50%, -50%); }
@@ -268,7 +254,7 @@ html[lang="en"] .gp-hero .gp-display, html[lang="en"] .gp-topic-hero h1 {
 .gp-faq-item { border-bottom: 1px solid var(--gp-border); padding: 1.2rem 0; }
 .gp-faq-item h3 { margin: 0 0 .5rem; font-size: 1.11rem; }
 .gp-faq-item p { margin: 0; max-width: 54rem; }
-.gp-final { display: flex; gap: 1.4rem; align-items: flex-start; background: #26382f; border: 1px solid #4b6956; padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 1rem; margin: 3.75rem 0 2rem; }
+.gp-final { display: flex; gap: 1.4rem; align-items: flex-start; background: #25362f; border: 1px solid #4b6956; padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 1rem; margin: 3.75rem 0 2rem; }
 .gp-final .gp-app-icon { width: 4.2rem; margin-top: .15rem; }
 .gp-final h2 { margin: 0 0 .5rem; font-size: clamp(1.4rem, 3vw, 2rem); }
 .gp-final p { margin: 0; }
@@ -309,13 +295,12 @@ html[lang="en"] .gp-hero .gp-display, html[lang="en"] .gp-topic-hero h1 {
 }
 
 @media (max-width: 650px) {
-  .wrap:has(.gp-page) { padding: 1.65rem .95rem 2.5rem; }
-  .wrap:has(.gp-page) .masthead { margin-bottom: 1.5rem; }
   .gp-hero, .gp-topic-hero { grid-template-columns: minmax(0,1fr); gap: .9rem; padding: 1.4rem 1.25rem 1.7rem; border-radius: 1rem; }
   .gp-brand { margin-bottom: 1.25rem; }
   .gp-hero .gp-display, .gp-topic-hero h1 { font-size: clamp(2.1rem, 8.3vw, 3.15rem); }
   .gp-downloads { gap: .5rem; }
   .gp-store { flex: 1 1 13rem; min-width: 0; }
+  .gp-orbit { inset: 13% 9%; }
   .gp-hero-visual { min-height: 0; height: clamp(18.5rem, 95vw, 32rem); }
   .gp-hero-globe { width: min(54%, 14.1rem); left: 9%; }
   .gp-hero-sky { width: min(50%, 13.1rem); right: 8%; }

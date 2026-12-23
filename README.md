@@ -25,14 +25,23 @@ links in the header open the equivalent page in the other language.
 
 | Page | Korean | English |
 | --- | --- | --- |
-| Studio and apps | `/` | `/en/` |
+| Studio and featured works | `/` | `/en/` |
+| Published apps and games | `/works/` | `/en/works/` |
 | Globepedia introduction | `/apps/globepedia/` | `/en/apps/globepedia/` |
 | Globepedia privacy policy | `/apps/globepedia/privacy/` | `/en/apps/globepedia/privacy/` |
 | App privacy index | `/privacy/` | `/en/privacy/` |
 
-Studio and app copy is maintained in `app/site-copy.ts`. Published apps and
-their routes are registered in `app/links.ts`. Maintain both language variants
-when adding a page, and keep the marketing copy aligned with released features.
+Studio and work copy is maintained in `app/site-copy.ts`. The `WORKS`
+catalog in `app/links.ts` contains only publicly approved apps and games.
+Its order determines the first three featured works on the home page; the
+all-works page groups entries by app or game and omits empty categories.
+Each entry defines its introduction and policy route, icon, localized preview
+art, platforms and available store links. Use the phone screenshot layout
+for mobile previews or a single cover image for other works. Add Korean and
+English copy, actual public artwork, an introduction and policy route before
+registering a new work. The shared catalog also feeds the privacy index and
+sitemap. The layout supports future games and different store destinations.
+Keep the marketing copy aligned with released features.
 
 ## Globepedia privacy policy
 
@@ -71,7 +80,7 @@ Before any later revision, preserve the previous effective text as dated
 MDX files and accessible dated routes following the Globepedia archive
 pattern. The existing Notion links remain available for older test builds.
 
-Until the app introduction is approved, Balpoom is excluded from `APPS`,
+Until the app introduction is approved, Balpoom is excluded from `WORKS`,
 the home page, privacy directory, and sitemap. Legal pages use noindex
 metadata and still load directly for the app and store reviewers.
 On approval, add the introduction and registration, include the policy
@@ -80,11 +89,11 @@ paths in the sitemap, and remove the temporary noindex metadata.
 ## Unpublished apps
 
 Keep unpublished app drafts outside this public repository. Publish legal resources separately when approved. Keep introduction routes
-out of `app/` and metadata out of `APPS` until app publication is approved.
+out of `app/` and metadata out of `WORKS` until app publication is approved.
 Hiding only the home-page link does not prevent direct URL access.
 
 At launch, restore the approved introduction page, set the release label and
-real store URLs, and register the app in `APPS`. Check that advertised features
+real store URLs, and register the app in `WORKS`. Check that advertised features
 are available before publishing. App screenshots remain managed in the stores.
 
 ## Deployment
@@ -101,3 +110,12 @@ Note: GitHub Pages must stay on `build_type: workflow`. If it reverts to
 - 한·영 문구와 페이지 메타데이터는 `app/globepedia-discovery.ts`, 화면은 `app/_components/globepedia-discovery-view.tsx`, 스타일은 `app/globepedia.css`에서 관리한다. 스토어 주소는 `app/links.ts`, Play 유입 캠페인은 다운로드 버튼에서 주제·언어별로 생성한다.
 - `public/globepedia/`는 기존 공개 앱의 실제 스크린샷을 압축한 WebP와 해당 화면으로 제작한 공유 이미지다. 글로브피디아 앱 저장소의 2.8.0·2.12.0 촬영본, 2.13.0 탐험팩 검증 및 홍보 촬영본을 이용했다. 새 앱 기능은 해당 기능이 공개된 뒤 소개에 반영한다.
 - 새로운 주제를 추가할 때 양쪽 언어 본문, 고유 제목·설명·공유 이미지, 언어 링크와 사이트맵을 함께 검토한다. 공개 내용을 실제 수정했다면 사이트맵의 `lastModified`도 갱신한다. 검색·AI 검색 노출은 Search Console의 실제 색인과 검색 실적을 기준으로 확인한다.
+
+## Studio design
+
+The home and works pages use the light studio palette; Globepedia introduction
+and topic pages use its dark product theme. The legal pages use the same shared
+header, footer and light reading layout. The Wanted Sans heading font is a
+subset of the SIL OFL-licensed font already used in Globepedia. Its license is
+included in `public/fonts/OFL.txt`; the font stack falls back for characters
+outside the subset.

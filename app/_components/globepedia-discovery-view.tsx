@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import SitePage from "@/app/_components/site-page";
-import { GLOBEPEDIA, localizedPath, type Locale } from "@/app/links";
+import { GLOBEPEDIA, localizedPath, playStoreUrl, type Locale } from "@/app/links";
 import { DISCOVERY_COPY, TOPICS, TOPIC_IDS, applicationSchema, screenPath, topicPath, type TopicId } from "@/app/globepedia-discovery";
 import { SITE_COPY } from "@/app/site-copy";
 
@@ -11,15 +11,12 @@ import "@/app/globepedia.css";
 function DownloadLinks({ locale, topic }: { locale: Locale; topic?: TopicId }) {
   const labels = SITE_COPY[locale].globepedia;
   const stores = GLOBEPEDIA.storeLinks[locale];
-  const playUrl = new URL(stores.google);
-  playUrl.searchParams.set("utm_source", "grittyworld_website");
-  playUrl.searchParams.set("utm_medium", "organic_web");
-  playUrl.searchParams.set("utm_campaign", `globepedia_${topic ?? "overview"}_${locale}`);
+  const playUrl = playStoreUrl(stores.google, `globepedia_${topic ?? "overview"}_${locale}`);
 
   return (
     <div className="gp-downloads">
       <a className="gp-store gp-store-primary" href={stores.apple}>{labels.appStore}<span aria-hidden="true">↗</span></a>
-      <a className="gp-store" href={playUrl.href}>{labels.googlePlay}<span aria-hidden="true">↗</span></a>
+      <a className="gp-store" href={playUrl}>{labels.googlePlay}<span aria-hidden="true">↗</span></a>
     </div>
   );
 }
@@ -141,7 +138,7 @@ export function GlobepediaTopicView({ locale, topic }: { locale: Locale; topic: 
   const copy = DISCOVERY_COPY[locale];
   const content = TOPICS[locale][topic];
   return (
-    <SitePage locale={locale} path={topicPath(topic)}>
+    <SitePage locale={locale} path={topicPath(topic)} theme="product">
       <article className="gp-page gp-topic-page">
         <Link href={localizedPath(locale, GLOBEPEDIA.path)} className="backlink">← {copy.backToApp}</Link>
         <section className={`gp-topic-hero gp-topic-${topic}`} aria-labelledby="gp-topic-heading">

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { TOPIC_IDS, topicPath } from "@/app/globepedia-discovery";
 import { GLOBEPEDIA_POLICY_ARCHIVE } from "@/app/_policies/globepedia-revisions";
-import { APPS, GLOBEPEDIA, LOCALES, SITE_URL, languagePaths, localizedPath } from "@/app/links";
+import { WORKS, GLOBEPEDIA, LOCALES, SITE_URL, languagePaths, localizedPath } from "@/app/links";
 
 export const dynamic = "force-static";
 
@@ -11,17 +11,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/privacy/",
+    "/works/",
     ...topicPaths,
-    ...APPS.flatMap((app) => [app.path, app.privacyPath]),
+    ...WORKS.flatMap((work) => [work.path, work.privacyPath]),
     ...GLOBEPEDIA_POLICY_ARCHIVE.map((revision) => revision.path),
   ];
 
   return paths.flatMap((path) =>
     LOCALES.map((locale) => {
       const variants = languagePaths(path);
-      const isDiscoveryPage = path === GLOBEPEDIA.path || topicPaths.includes(path);
+      const isUpdatedPage = path === "/" || path === "/works/" || path === GLOBEPEDIA.path || topicPaths.includes(path);
       return {
-        ...(isDiscoveryPage ? { lastModified: "2026-12-23" } : {}),
+        ...(isUpdatedPage ? { lastModified: "2026-12-23" } : {}),
         url: `${SITE_URL}${localizedPath(locale, path)}`,
         alternates: {
           languages: {

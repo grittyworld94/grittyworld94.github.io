@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 
+export const viewport = { themeColor: "#0d141d", colorScheme: "dark" } as const;
+
 import { GlobepediaTopicView } from "@/app/_components/globepedia-discovery-view";
 import { TOPIC_IDS, globepediaMetadata, type TopicId } from "@/app/globepedia-discovery";
 

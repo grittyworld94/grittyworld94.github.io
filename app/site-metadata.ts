@@ -40,5 +40,11 @@ export function pageMetadata(
 }
 
 export function homeMetadata(locale: Locale) {
-  return pageMetadata(locale, "/", SITE_COPY[locale].tagline);
+  const copy = SITE_COPY[locale];
+  return pageMetadata(locale, "/", copy.about, copy.studioTitle);
+}
+
+export function worksMetadata(locale: Locale) {
+  const copy = SITE_COPY[locale];
+  return pageMetadata(locale, "/works/", copy.worksIntro, copy.allWorks);
 }

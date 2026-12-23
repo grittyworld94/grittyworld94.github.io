@@ -21,7 +21,7 @@ export const GLOBEPEDIA = {
 };
 
 // Legal resources are published before the app introduction. Add Balpoom to
-// APPS only when the app is approved for public promotion.
+// WORKS only when the app is approved for public promotion.
 export const BALPOOM = {
   path: "/apps/balpoom/",
   privacyPath: "/apps/balpoom/privacy/",
@@ -29,7 +29,41 @@ export const BALPOOM = {
   accountDeletionPath: "/apps/balpoom/account-deletion/",
 };
 
-export const APPS = [{ id: "globepedia", ...GLOBEPEDIA }] as const;
+export const WORK_KINDS = ["app", "game"] as const;
+
+export const WORKS = [
+  {
+    id: "globepedia",
+    kind: "app",
+    path: GLOBEPEDIA.path,
+    privacyPath: GLOBEPEDIA.privacyPath,
+    platforms: GLOBEPEDIA.platforms,
+    stores: [
+      { label: "App Store", urls: { ko: GLOBEPEDIA.storeLinks.ko.apple, en: GLOBEPEDIA.storeLinks.en.apple }, trackPlayCampaign: false },
+      { label: "Google Play", urls: { ko: GLOBEPEDIA.storeLinks.ko.google, en: GLOBEPEDIA.storeLinks.en.google }, trackPlayCampaign: true },
+    ],
+    icon: "/globepedia/icon.webp",
+    preview: {
+      layout: "phones",
+      images: [
+        {
+          src: { ko: "/globepedia/ko/globe.webp", en: "/globepedia/en/globe.webp" },
+          alt: { ko: "글로브피디아의 3D 지구본", en: "The interactive globe in Globepedia" },
+          width: 720,
+          height: 1564,
+        },
+        {
+          src: { ko: "/globepedia/ko/sky.webp", en: "/globepedia/en/sky.webp" },
+          alt: { ko: "별자리 판화와 이야기", en: "Constellation illustrations and stories" },
+          width: 720,
+          height: 1564,
+        },
+      ],
+    },
+  },
+] as const;
+
+export type Work = (typeof WORKS)[number];
 
 export function localizedPath(locale: Locale, path: string) {
   return locale === "ko" ? path : `/${locale}${path}`;
@@ -38,4 +72,12 @@ export function localizedPath(locale: Locale, path: string) {
 export function languagePaths(path: string) {
   const koreanPath = localizedPath("ko", path);
   return { ko: koreanPath, en: localizedPath("en", path), "x-default": koreanPath };
+}
+
+export function playStoreUrl(url: string, campaign: string) {
+  const link = new URL(url);
+  link.searchParams.set("utm_source", "grittyworld_website");
+  link.searchParams.set("utm_medium", "organic_web");
+  link.searchParams.set("utm_campaign", campaign);
+  return link.href;
 }
