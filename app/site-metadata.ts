@@ -41,7 +41,7 @@ export function pageMetadata(
 
 export function homeMetadata(locale: Locale) {
   const copy = SITE_COPY[locale];
-  return pageMetadata(locale, "/", copy.about, copy.studioTitle);
+  return pageMetadata(locale, "/", `${copy.tagline} ${copy.about}`, copy.studioTitle);
 }
 
 export function worksMetadata(locale: Locale) {

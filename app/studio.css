@@ -1,68 +1,51 @@
 /* Studio and portfolio pages share a restrained palette. Each work owns its artwork. */
+/* The studio introduction is deliberately compact so the published work appears immediately. */
 .studio-hero {
-  max-width: 53rem;
-  margin: 0 auto;
-  padding: clamp(1.75rem, 3.8vw, 3.2rem) 0 clamp(1.9rem, 3.5vw, 3rem);
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: end;
+  gap: 1.25rem 3rem;
+  padding: clamp(2rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem);
 }
 
 .studio-hero h1, .works-heading h1 {
-  margin: 0 0 1.1rem;
+  margin: 0;
   color: var(--heading);
-  font: 700 clamp(2.5rem, 5.2vw, 4.75rem)/1.13 var(--font-display);
-  letter-spacing: -.072em;
+  font: 700 clamp(2.5rem, 5vw, 4.25rem)/1.15 var(--font-display);
+  letter-spacing: -.065em;
   text-wrap: balance;
   word-break: keep-all;
 }
 
 .studio-hero > p, .works-heading > p {
-  max-width: 40rem;
-  margin: 0 auto;
+  max-width: 31rem;
+  margin: 0;
   line-height: 1.7;
   font-size: clamp(.98rem, 1.7vw, 1.12rem);
   word-break: keep-all;
 }
 
-.studio-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .7rem;
-  margin-top: 1.6rem;
-}
-
-.studio-button, .work-store {
+.work-store {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
+  min-height: 44px;
   gap: .85rem;
-  padding: .65rem 1.25rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
+  padding: .6rem .9rem;
+  border: 1px solid #9eb5c9;
+  border-radius: .65rem;
+  background: #f9fcff;
   color: var(--heading);
   font-weight: 650;
-  font-size: .91rem;
+  font-size: .86rem;
   line-height: 1.3;
   text-decoration: none;
 }
 
-.studio-button-primary {
-  border-color: #213d49;
-  background: #213d49;
-  color: #fff;
-}
-
-.studio-button:hover, .work-store:hover {
+.work-store:hover {
   color: var(--heading);
-  background: #e2eae6;
-  border-color: #93a9a6;
-}
-
-.studio-button-primary:hover {
-  color: #fff;
-  background: #365765;
-  border-color: #365765;
+  background: #e2eaf0;
+  border-color: #93a9b5;
 }
 
 .studio-section, .works-group {
@@ -190,6 +173,7 @@
   letter-spacing: -.05em;
   margin: 0 0 .9rem;
   text-wrap: balance;
+  word-break: keep-all;
 }
 
 .work-description {
@@ -197,6 +181,7 @@
   line-height: 1.7;
   margin-bottom: .7rem;
   color: #394f62;
+  word-break: keep-all;
 }
 
 .work-downloads {
@@ -204,14 +189,6 @@
   flex-wrap: wrap;
   gap: .55rem;
   margin-top: .65rem;
-}
-
-.work-store {
-  min-height: 44px;
-  padding: .6rem .9rem;
-  font-size: .86rem;
-  background: #f9fcff;
-  border-color: #9eb5c9;
 }
 
 .work-art {
@@ -281,87 +258,81 @@
 }
 
 .studio-updates {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  border-top: 1px solid var(--rule);
 }
 
 .studio-news-card {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: .7rem;
-  padding: 1.5rem;
-  word-break: keep-all;
-  border: 1px solid var(--rule);
-  border-radius: 1.05rem;
-  background: #fff;
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rule);
   color: var(--heading);
   text-decoration: none;
 }
 
 .studio-news-card:hover {
   color: var(--heading);
-  border-color: #96b0b0;
-  background: #f7fbfa;
+  background: #f1f4f1;
 }
 
 .studio-news-card:hover h3 {
   text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.studio-news-copy {
+  min-width: 0;
+  word-break: keep-all;
 }
 
 .studio-news-card h3 {
-  margin: 0;
-  font: 700 1.15rem/1.4 var(--font-display);
+  margin: 0 0 .25rem;
+  font: 700 1.13rem/1.4 var(--font-display);
   color: var(--heading);
   letter-spacing: -.025em;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .studio-news-card p {
   margin: 0;
   color: var(--text-muted);
-  font-size: .9rem;
+  font-size: .92rem;
 }
 
 .studio-news-card .studio-version {
   color: #49616b;
-  font-size: .78rem;
+  font-size: .83rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 
 .studio-news-arrow {
   color: #006f74;
-  align-self: flex-end;
-  margin-top: auto;
   font-weight: 700;
   font-size: 1.25rem;
 }
 
 .studio-about {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 2rem;
-  margin-block: .8rem 3.4rem;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
-  background: #f4e6d1;
-  border: 1px solid #e3d5bd;
-  border-radius: 1.5rem;
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem 2.75rem;
+  margin-block: 1rem 2.4rem;
+  padding-block: 1.8rem;
+  border-top: 1px solid var(--rule);
+}
+
+.studio-about h2 {
+  font-size: 1.65rem;
 }
 
 .studio-about p {
-  color: #554b40;
   margin: 0;
+  line-height: 1.8;
+  max-width: 40rem;
   word-break: keep-all;
-}
-
-.studio-about .studio-label {
-  color: #795530;
-  font-size: .85rem;
-  font-weight: 650;
-  margin-bottom: .75rem;
 }
 
 .studio-support {
@@ -415,6 +386,7 @@
 
 .works-heading h1 {
   font-size: clamp(2.4rem, 5vw, 4rem);
+  margin-bottom: .75rem;
 }
 
 .works-heading p {
@@ -448,28 +420,18 @@
 
 @media (max-width: 760px) {
   .studio-hero {
-    padding: 1.55rem 0 1.85rem;
-    text-align: left;
+    grid-template-columns: 1fr;
+    gap: .85rem;
+    padding: 1.85rem 0 1.65rem;
   }
 
   .studio-hero h1 {
-    font-size: clamp(2.25rem, 8.2vw, 3.5rem);
+    font-size: clamp(2.15rem, 8vw, 3.25rem);
     letter-spacing: -.06em;
   }
 
   .studio-hero > p {
-    margin-inline: 0;
     font-size: .98rem;
-  }
-
-  .studio-actions {
-    justify-content: flex-start;
-    margin-top: 1.25rem;
-  }
-
-  .studio-button {
-    padding-inline: .9rem;
-    font-size: .87rem;
   }
 
   .studio-section, .works-group {
@@ -527,14 +489,14 @@
     top: 15%;
   }
 
-  .studio-updates {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .65rem;
+  .studio-news-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .35rem .85rem;
+    padding: 1rem 0;
   }
 
-  .studio-news-card {
-    padding: 1.15rem;
-    gap: .4rem;
+  .studio-version {
+    grid-column: 1 / -1;
   }
 
   .studio-news-arrow {
@@ -543,12 +505,13 @@
 
   .studio-about {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    margin-block: .6rem 2rem;
+    gap: .65rem;
+    margin-block: .25rem 1.25rem;
+    padding-block: 1.3rem;
   }
 
   .studio-about h2 {
-    font-size: 1.65rem;
+    font-size: 1.5rem;
   }
 
   .studio-support {

@@ -31,7 +31,7 @@ function WorkCard({ work, locale, placement, featured = false }: {
         <p className="work-headline">{product.headline}</p>
         <p className="work-description">{product.summary}</p>
         <Link className="work-more" href={path}>
-          {copy.viewProject} <span aria-hidden="true">↗</span>
+          {copy.viewProject} <span aria-hidden="true">→</span>
           <span className="sr-only"> · {product.name}</span>
         </Link>
         <div className="work-downloads">
@@ -77,7 +77,7 @@ export function HomeView({ locale }: { locale: Locale }) {
     alternateName: "그릿한세상",
     url: SITE_URL,
     email: CONTACT_EMAIL,
-    description: copy.about,
+    description: `${copy.tagline} ${copy.about}`,
   };
 
   return (
@@ -86,38 +86,33 @@ export function HomeView({ locale }: { locale: Locale }) {
       <section className="studio-hero" aria-labelledby="studio-hero-title">
         <h1 id="studio-hero-title">{copy.tagline}</h1>
         <p>{copy.about}</p>
-        <div className="studio-actions">
-          <Link className="studio-button studio-button-primary" href="#apps">{copy.browseWorks} <span aria-hidden="true">↗</span></Link>
-          <Link className="studio-button" href="#studio">{copy.aboutStudio}</Link>
-        </div>
       </section>
       <section className="studio-section" id="apps" aria-labelledby="featured-title">
         <div className="studio-section-heading">
           <h2 id="featured-title">{copy.featuredWorks}</h2>
-          <Link className="studio-text-link" href={localizedPath(locale, "/works/")}>{copy.allWorks} <span aria-hidden="true">↗</span></Link>
+          <Link className="studio-text-link" href={localizedPath(locale, "/works/")}>{copy.allWorks} <span aria-hidden="true">→</span></Link>
         </div>
         <div className="work-grid">
           {featuredWorks.map((work, index) => <WorkCard key={work.id} work={work} locale={locale} placement="home" featured={index === 0} />)}
         </div>
       </section>
       <section className="studio-section" id="updates" aria-labelledby="updates-title">
-        <div className="studio-section-heading"><h2 id="updates-title">{copy.news}</h2></div>
+        <div className="studio-section-heading"><h2 id="updates-title">{copy.recentUpdates}</h2></div>
         <div className="studio-updates">
           {STUDIO_UPDATES.map((update) => (
             <Link className="studio-news-card" key={update.version} href={localizedPath(locale, topicPath(update.topic))}>
               <p className="studio-version" translate="no">Globepedia {update.version}</p>
-              <h3>{update[locale].title}</h3>
-              <p>{update[locale].description}</p>
-              <span className="studio-news-arrow" aria-hidden="true">↗</span>
+              <div className="studio-news-copy">
+                <h3>{update[locale].title}</h3>
+                <p>{update[locale].description}</p>
+              </div>
+              <span className="studio-news-arrow" aria-hidden="true">→</span>
             </Link>
           ))}
         </div>
       </section>
       <section className="studio-about" id="studio" aria-labelledby="about-title">
-        <div>
-          <p className="studio-label">grittyworld</p>
-          <h2 id="about-title">{copy.studioHeading}</h2>
-        </div>
+        <h2 id="about-title">{copy.studioHeading}</h2>
         <p>{copy.studioDescription}</p>
       </section>
       <section className="studio-support" id="support" aria-labelledby="contact-title">
@@ -126,8 +121,8 @@ export function HomeView({ locale }: { locale: Locale }) {
           <p>{copy.supportIntro}</p>
         </div>
         <div className="studio-support-links">
-          <a href={`mailto:${CONTACT_EMAIL}`}>{copy.email} <span aria-hidden="true">↗</span></a>
-          <Link href={localizedPath(locale, "/privacy/")}>{copy.privacy} <span aria-hidden="true">↗</span></Link>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL} <span aria-hidden="true">↗</span></a>
+          <Link href={localizedPath(locale, "/privacy/")}>{copy.privacy} <span aria-hidden="true">→</span></Link>
         </div>
       </section>
     </SitePage>

@@ -113,6 +113,8 @@ Note: GitHub Pages must stay on `build_type: workflow`. If it reverts to
 
 ## Studio design
 
+See [DESIGN.md](DESIGN.md) for the studio’s visual and content conventions.
+
 The home and works pages use the light studio palette; Globepedia introduction
 and topic pages use its dark product theme. The legal pages use the same shared
 header, footer and light reading layout. The Wanted Sans heading font is a

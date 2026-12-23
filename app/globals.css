@@ -63,7 +63,7 @@ body {
   --text-dim: #98aab8;
   --rule: #344552;
   --link: #d9e6ed;
-  --accent: #c3ed81;
+  --accent: #b9d7eb;
   --heading: #f3f6f3;
 }
 
@@ -116,9 +116,6 @@ section[id], h2[id] {
   gap: clamp(1rem, 3vw, 2.2rem);
   min-height: 5.25rem;
   margin-bottom: 1.5rem;
-}
-
-.site-shell--product .masthead {
   border-bottom: 1px solid var(--rule);
 }
 
@@ -149,13 +146,7 @@ section[id], h2[id] {
   align-items: center;
   justify-content: space-between;
   gap: clamp(.9rem, 2.4vw, 1.8rem);
-  border-radius: 999px;
-  padding: .15rem 1.25rem;
-  background: #edf1ed;
-}
-
-.site-shell--product .primary-nav {
-  background: #17232e;
+  padding: .15rem 0;
 }
 
 .primary-nav a, .language-switch {
@@ -481,7 +472,8 @@ th {
     order: 3;
     width: 100%;
     gap: .6rem;
-    padding-inline: 1rem;
+    padding-inline: .15rem;
+    border-top: 1px solid var(--rule);
   }
 
   .language-switch {

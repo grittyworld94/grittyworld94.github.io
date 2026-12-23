@@ -92,7 +92,6 @@ export function GlobepediaLanding({ locale }: { locale: Locale }) {
           <p className="gp-platform">{copy.platformNote}</p>
         </div>
         <div className="gp-hero-visual">
-          <div className="gp-orbit" aria-hidden="true" />
           <div className="gp-hero-sky"><ScreenImage locale={locale} screen="sky" alt={TOPICS[locale].constellations.alt} /></div>
           <div className="gp-hero-globe"><ScreenImage locale={locale} screen="globe" alt={copy.globeAlt} featured /></div>
         </div>
