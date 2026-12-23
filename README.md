@@ -51,11 +51,37 @@ Globepedia policy. The privacy index only lists links to app policies. Keep the
 existing Notion URL accessible for users on older app versions and add a link
 from it to the new policy.
 
+## Balpoom legal documents
+
+The three legal resources are available by direct URL before the app
+introduction is published.
+
+| Page | Korean | English navigation |
+| --- | --- | --- |
+| Privacy policy | `/apps/balpoom/privacy/` | `/en/apps/balpoom/privacy/` |
+| Terms of service | `/apps/balpoom/terms/` | `/en/apps/balpoom/terms/` |
+| Account deletion | `/apps/balpoom/account-deletion/` | `/en/apps/balpoom/account-deletion/` |
+
+The Korean original is shown in both site locales since Balpoom targets
+South Korea. Maintain the policy text in `app/_policies/balpoom-*-ko.mdx`
+and the publication/effective dates in `balpoom-revisions.ts`. Confirm
+the actual effective date at submission, synchronize `Legal.termsVersion`
+and the app repository's policy copies, and keep all three stable URLs.
+Before any later revision, preserve the previous effective text as dated
+MDX files and accessible dated routes following the Globepedia archive
+pattern. The existing Notion links remain available for older test builds.
+
+Until the app introduction is approved, Balpoom is excluded from `APPS`,
+the home page, privacy directory, and sitemap. Legal pages use noindex
+metadata and still load directly for the app and store reviewers.
+On approval, add the introduction and registration, include the policy
+paths in the sitemap, and remove the temporary noindex metadata.
+
 ## Unpublished apps
 
-Keep unpublished app drafts outside this public repository. Do not add their
-routes under `app/` or include their metadata in `APPS` until publication is
-approved. Hiding only the home-page link does not prevent direct URL access.
+Keep unpublished app drafts outside this public repository. Publish legal resources separately when approved. Keep introduction routes
+out of `app/` and metadata out of `APPS` until app publication is approved.
+Hiding only the home-page link does not prevent direct URL access.
 
 At launch, restore the approved introduction page, set the release label and
 real store URLs, and register the app in `APPS`. Check that advertised features
@@ -68,3 +94,10 @@ publishes to GitHub Pages.
 
 Note: GitHub Pages must stay on `build_type: workflow`. If it reverts to
 `legacy`, Jekyll will render this README as the homepage.
+
+### 글로브피디아 소개와 검색 유입
+
+- 한국어 `/apps/globepedia/`, 영어 `/en/apps/globepedia/`에서 공개 버전의 기능을 소개한다. `world-map`, `geography-quiz`, `constellations`, `history` 하위 페이지가 있으며 검색용 본문은 정적 HTML로 내보낸다.
+- 한·영 문구와 페이지 메타데이터는 `app/globepedia-discovery.ts`, 화면은 `app/_components/globepedia-discovery-view.tsx`, 스타일은 `app/globepedia.css`에서 관리한다. 스토어 주소는 `app/links.ts`, Play 유입 캠페인은 다운로드 버튼에서 주제·언어별로 생성한다.
+- `public/globepedia/`는 기존 공개 앱의 실제 스크린샷을 압축한 WebP와 해당 화면으로 제작한 공유 이미지다. 글로브피디아 앱 저장소의 2.8.0·2.12.0 촬영본, 2.13.0 탐험팩 검증 및 홍보 촬영본을 이용했다. 새 앱 기능은 해당 기능이 공개된 뒤 소개에 반영한다.
+- 새로운 주제를 추가할 때 양쪽 언어 본문, 고유 제목·설명·공유 이미지, 언어 링크와 사이트맵을 함께 검토한다. 공개 내용을 실제 수정했다면 사이트맵의 `lastModified`도 갱신한다. 검색·AI 검색 노출은 Search Console의 실제 색인과 검색 실적을 기준으로 확인한다.
