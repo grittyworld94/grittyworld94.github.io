@@ -1,10 +1,7 @@
 import { GlobepediaView } from "@/app/_components/site-views";
-import { GLOBEPEDIA } from "@/app/links";
-import { SITE_COPY } from "@/app/site-copy";
-import { pageMetadata } from "@/app/site-metadata";
+import { globepediaMetadata } from "@/app/globepedia-discovery";
 
-const copy = SITE_COPY.ko.globepedia;
-export const metadata = pageMetadata("ko", GLOBEPEDIA.path, copy.summary, copy.name);
+export const metadata = globepediaMetadata("ko");
 
 export default function KoreanGlobepediaPage() {
   return <GlobepediaView locale="ko" />;

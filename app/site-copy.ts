@@ -17,20 +17,7 @@ export const SITE_COPY = {
     homePolicyNote: "Each app’s introduction includes its privacy policy and support information.",
     globepedia: {
       name: "Globepedia",
-      summary: "Explore the world on a 3D globe and learn geography with quizzes.",
-      lead: "Spin the globe. Get to know the world.",
-      intro:
-        "Explore countries, learn flags and capitals, and test what you know. You can start without creating an account.",
-      featuresTitle: "Explore and learn",
-      features: [
-        ["3D globe and world map", "Rotate the globe or switch to a flat map to explore 228 countries and territories."],
-        ["Country information", "Find capitals, flags, currencies, population, local time, and photos of attractions."],
-        ["World and Korean geography quizzes", "Practice country locations, flags, capitals, and regions. Learn where Korea’s provinces, cities, and counties are."],
-        ["Passport and achievements", "Collect landmark stamps as you explore, earn badges, and revisit your quiz answers."],
-        ["Search and favorites", "Find a country by name or capital and save favorites. The app supports 26 languages."],
-      ],
-      downloadNote:
-        "Free for iPhone and Android. In regular quizzes, an optional rewarded ad is offered when you request the third hint for a question.",
+      summary: "Explore the world on a 3D globe, practice geography, discover constellations, and follow historical journeys.",
       appStore: "Download on the App Store",
       googlePlay: "Get it on Google Play",
       support: "Support",
@@ -66,20 +53,7 @@ export const SITE_COPY = {
     homePolicyNote: "개인정보처리방침과 문의처는 각 앱의 소개 페이지에서 확인할 수 있습니다.",
     globepedia: {
       name: "글로브피디아",
-      summary: "3D 지구본으로 세계를 둘러보고 퀴즈로 지리를 익히세요.",
-      lead: "지구본을 돌리며 세계를 알아가세요.",
-      intro:
-        "나라를 찾아보고, 국기와 수도를 익히고, 퀴즈로 알게 된 내용을 확인해 보세요. 회원가입 없이 바로 시작할 수 있습니다.",
-      featuresTitle: "둘러보고 익히기",
-      features: [
-        ["3D 지구본과 세계지도", "지구본을 돌리거나 평면 지도로 전환해 228개 나라와 지역을 둘러볼 수 있습니다."],
-        ["나라 정보", "수도, 국기, 화폐, 인구, 현지 시각과 주요 관광지 사진을 확인할 수 있습니다."],
-        ["세계지리와 한국지리 퀴즈", "나라 위치, 국기, 수도, 지역을 맞혀 보세요. 한국의 시·도와 시·군 위치도 익힐 수 있습니다."],
-        ["여권과 업적", "탐험하며 랜드마크 도장을 모으고, 업적을 달성하고, 퀴즈 답안을 다시 볼 수 있습니다."],
-        ["검색과 즐겨찾기", "나라 이름이나 수도로 검색하고, 관심 있는 나라를 저장할 수 있습니다. 앱은 26개 언어를 지원합니다."],
-      ],
-      downloadNote:
-        "iPhone과 Android에서 무료로 이용할 수 있습니다. 일반 퀴즈에서는 각 문제의 세 번째 힌트를 요청할 때 선택형 보상 광고가 제공됩니다.",
+      summary: "3D 지구본으로 세계를 둘러보고 지리 퀴즈, 별자리, 역사 속 여정을 탐험하세요.",
       appStore: "App Store에서 다운로드",
       googlePlay: "Google Play에서 다운로드",
       support: "이용 안내와 문의",
