@@ -77,7 +77,7 @@ export function languagePaths(path: string) {
 export function playStoreUrl(url: string, campaign: string) {
   const link = new URL(url);
   link.searchParams.set("utm_source", "grittyworld_website");
-  link.searchParams.set("utm_medium", "organic_web");
+  link.searchParams.set("utm_medium", "web_referral");
   link.searchParams.set("utm_campaign", campaign);
   return link.href;
 }

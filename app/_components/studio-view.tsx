@@ -3,8 +3,9 @@ import Link from "next/link";
 
 import SitePage from "@/app/_components/site-page";
 import { topicPath } from "@/app/globepedia-discovery";
-import { CONTACT_EMAIL, SITE_URL, WORK_KINDS, WORKS, localizedPath, playStoreUrl, type Locale, type Work } from "@/app/links";
+import { CONTACT_EMAIL, WORK_KINDS, WORKS, localizedPath, playStoreUrl, type Locale, type Work } from "@/app/links";
 import { SITE_COPY, STUDIO_UPDATES } from "@/app/site-copy";
+import { studioSchema, worksSchema } from "@/app/site-metadata";
 
 import "@/app/studio.css";
 
@@ -69,20 +70,10 @@ function WorkCard({ work, locale, placement, featured = false }: {
 export function HomeView({ locale }: { locale: Locale }) {
   const copy = SITE_COPY[locale];
   const featuredWorks = WORKS.slice(0, 3);
-  const organization = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${SITE_URL}/#studio`,
-    name: "grittyworld",
-    alternateName: "그릿한세상",
-    url: SITE_URL,
-    email: CONTACT_EMAIL,
-    description: `${copy.tagline} ${copy.about}`,
-  };
 
   return (
     <SitePage locale={locale} path="/" theme="studio">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(studioSchema(locale)).replace(/</g, "\\u003c") }} />
       <section className="studio-hero" aria-labelledby="studio-hero-title">
         <h1 id="studio-hero-title">{copy.tagline}</h1>
         <p>{copy.about}</p>
@@ -138,6 +129,7 @@ export function WorksView({ locale }: { locale: Locale }) {
 
   return (
     <SitePage locale={locale} path="/works/" theme="studio">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(worksSchema(locale)).replace(/</g, "\\u003c") }} />
       <section className="works-heading">
         <h1>{copy.allWorks}</h1>
         <p>{copy.worksIntro}</p>

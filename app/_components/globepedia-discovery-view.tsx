@@ -139,6 +139,7 @@ export function GlobepediaTopicView({ locale, topic }: { locale: Locale; topic: 
   return (
     <SitePage locale={locale} path={topicPath(topic)} theme="product">
       <article className="gp-page gp-topic-page">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(applicationSchema(locale, topic)).replace(/</g, "\\u003c") }} />
         <Link href={localizedPath(locale, GLOBEPEDIA.path)} className="backlink">← {copy.backToApp}</Link>
         <section className={`gp-topic-hero gp-topic-${topic}`} aria-labelledby="gp-topic-heading">
           <div className="gp-topic-hero-copy">
