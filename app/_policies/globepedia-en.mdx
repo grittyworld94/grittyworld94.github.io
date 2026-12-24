@@ -44,8 +44,8 @@ Firebase Analytics may process individual usage events as described in Section 1
 
 - We keep account information and synchronized learning records while you use the account. When you delete the account or the purpose of processing has been fulfilled, we delete the information without undue delay except where applicable law requires retention.
 - Individual weekly challenge attempts and answers are automatically removed after 30 days from the challenge date, and weekly summaries after eight weeks including the current week. Cleanup resumes after service interruptions. The participation setting and automatic alias are kept until account deletion.
-- You can request account deletion through **My exploration → Settings → Account → Delete account** or the [official account deletion request page](/en/apps/globepedia/account-deletion/). After verifying a deletion request, we delete the server account and its associated learning records and revoke the connected Sign in with Apple authorization.
-- Encrypted backups that we create separately for disaster recovery are kept for up to 30 days before deletion. If a backup is restored, we take steps to prevent previously deleted accounts and records from being reactivated.
+- You can request account deletion through **My exploration → Settings → Account → Delete account** or the [official account deletion request page](/en/apps/globepedia/account-deletion/). After verifying a deletion request, we delete the server account and associated learning records. We revoke the connected Sign in with Apple authorization when possible. If a token is unavailable or automatic revocation fails, the account and records are still deleted and we provide [instructions for removing Sign in with Apple](https://support.apple.com/102571).
+- The free database plan currently has no automatic recovery backups, and we do not retain separate operational backups of account data. Before introducing separate recovery backups, we will update this policy to describe retention, deletion and restoration procedures.
 - We delete information collected for support and privacy requests within 90 days after the request is resolved. If law requires retention or information is necessary for an ongoing dispute or security incident, we keep it separately for as long as necessary for that purpose and delete it when the reason for retention ends.
 - Supabase's published default external authentication, API and database log retention period on its Free plan is one day. Where we separately retain security logs, we define and manage the necessary purpose and retention period. External advertising and analytics data are subject to the providers’ policies and our applicable data retention settings. Firebase Crashlytics states that it keeps crash records and associated identifiers for 90 days before beginning deletion.
 
@@ -65,7 +65,7 @@ We do not sell personal information. We use the service providers below or engag
 
 - **[Supabase Pte. Ltd. and subprocessors](https://supabase.com/legal/customer-resources/data-processing-addendum)**
   - **Information and purpose** Account information, authentication sessions, synchronized records, weekly challenge records and access/security information. Authentication, data storage and deletion, and hosting
-  - **Location and retention** Primary authentication and database in Seoul, South Korea. Operational support, logs and metadata may be processed in Singapore, the United States, Europe and other relevant locations. Account lifetime and the deletion policy in Section 3
+  - **Location and retention** Primary authentication and database in Seoul, South Korea. Distributed support teams, including affiliates in Singapore and the United States, access data where necessary for support. Platform logs are processed in EU data centers. Account lifetime and the deletion policy in Section 3. [Processing locations](https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq) · Contact [privacy@supabase.com](mailto:privacy@supabase.com)
 - **[Google LLC](https://policies.google.com/privacy)**
   - **Information and purpose** Google account authentication information when you choose Google sign-in. Authentication and request processing
   - **Location and retention** United States and other Google service locations. Provider's account and authentication information retention policy
@@ -100,11 +100,11 @@ Ads may still appear if you restrict personalization. See Sections 1 and 6 regar
 
 You may request access, correction, deletion, suspension of processing, withdrawal of consent, portability or other restrictions and rights available under applicable law. We verify requests using only necessary information, handle them in accordance with applicable law and inform you of the result. A legal guardian may also exercise applicable rights on behalf of a child.
 
-Account features are available to users who meet the applicable legal age and consent requirements for account use. Where guardian consent is required, those account features are available only when an appropriate consent process is provided. We do not intentionally collect children's personal information and restrict account access or erase improperly collected information when we identify a situation requiring valid guardian consent. Core learning features remain available without an account.
+Account features are available to users who meet the age and consent requirements to use them independently under applicable law. Children under 14 in South Korea and other users who require a parent or legal guardian’s consent cannot use account features at present, because we do not currently offer a guardian consent process. We do not intentionally collect children's personal information and will restrict account access or delete improperly collected information when identified. Basic learning features remain available without an account.
 
 ## 7. Information security
 
-We protect personal records using encrypted HTTPS connections, user-specific access restrictions, authentication checks and restricted administrator permissions. Operational backups containing personal information are protected separately and access is restricted.
+We protect personal records using encrypted HTTPS connections, user-specific access restrictions, authentication checks and restricted administrator permissions. If separate recovery backups are introduced, access will be restricted and the backups protected.
 
 ## 8. Privacy contact
 

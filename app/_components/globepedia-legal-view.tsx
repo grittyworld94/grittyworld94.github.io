@@ -37,6 +37,7 @@ const DELETION_COPY = {
       "아래 이메일 버튼을 눌러 계정 삭제를 요청해 주세요. 사용한 로그인 방식(Google 또는 Apple)과 글로브피디아 계정에 표시된 이메일을 알고 있다면 기재해 주세요.",
       "Apple 비공개 이메일을 사용하거나 계정 이메일을 모르는 경우에도 요청할 수 있습니다. 회신을 통해 필요한 최소한의 본인 확인 절차를 안내합니다.",
       "본인 확인 후 서버 계정과 연결된 기록을 삭제하고, 처리 결과를 알려드립니다. 앱을 다시 설치할 필요는 없습니다.",
+      "Apple 로그인 자동 철회가 불가능한 경우 계정 삭제 후 Apple에서 연결을 해제하는 방법도 안내합니다.",
     ],
     request: "계정 삭제 요청 이메일 보내기",
     subject: "글로브피디아 계정 삭제 요청",
@@ -55,6 +56,7 @@ const DELETION_COPY = {
       "Use the email button below to request deletion. Include your sign-in method (Google or Apple) and the email displayed in your Globepedia account, if you know it.",
       "You can still request deletion if you use an Apple private relay address or do not know your account email. We will respond with the minimum identity verification steps needed.",
       "After verifying your identity, we will delete the server account and associated records and notify you of the result. You do not need to reinstall the app.",
+      "If automatic Sign in with Apple revocation is unavailable, we will explain how to disconnect it after your account is deleted.",
     ],
     request: "Email an account deletion request",
     subject: "Globepedia account deletion request",
@@ -88,7 +90,7 @@ export function GlobepediaAccountDeletionView({ locale }: { locale: Locale }) {
         <h2>{copy.deleted}</h2>
         <p>{copy.deletedDetail}</p>
         <p>{copy.retention}</p>
-        <p><Link href={localizedPath(locale, GLOBEPEDIA.privacyPath)}>{site.globepedia.privacyTitle}</Link></p>
+        <p><Link href={localizedPath(locale, CURRENT_GLOBEPEDIA_POLICY_DATE ? GLOBEPEDIA.privacyPath : GLOBEPEDIA.upcomingPrivacyPath)}>{CURRENT_GLOBEPEDIA_POLICY_DATE ? site.globepedia.privacyTitle : site.globepedia.upcomingPrivacyTitle}</Link></p>
       </article>
     </SitePage>
   );
